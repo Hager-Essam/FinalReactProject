@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import toast from 'react-hot-toast';
 import { AiFillStar, AiOutlineHeart, AiFillHeart } from 'react-icons/ai';
 import { IoAdd } from 'react-icons/io5';
 
@@ -59,7 +60,7 @@ function ProductDetail() {
 
     localStorage.setItem('cart', JSON.stringify(cart));
     window.dispatchEvent(new Event('storage'));
-    alert('Product added to cart!');
+    toast.success('Product added to cart!');
   };
 
   if (loading) {

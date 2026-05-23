@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import toast from 'react-hot-toast';
 import { AiFillDelete } from 'react-icons/ai';
 
 function Checkout() {
@@ -68,12 +69,12 @@ function Checkout() {
     
     // Validate form
     if (!formData.firstName || !formData.email || !formData.address) {
-      alert('Please fill in all required fields');
+      toast.error('Please fill in all required fields');
       return;
     }
 
     // Process order
-    alert('Order placed successfully! Thank you for your purchase.');
+    toast.success('Order placed successfully! Thank you for your purchase.');
     localStorage.removeItem('cart');
     setCart([]);
     window.dispatchEvent(new Event('storage'));

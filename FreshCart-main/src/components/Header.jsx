@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import toast from 'react-hot-toast';
 import logo from "../assets/freshcart-logo.svg";
 
 function Header() {
@@ -159,12 +160,12 @@ function Header() {
     
     // Display errors or proceed
     if (errors.length > 0) {
-      alert("Please fix the following errors:\n\n" + errors.join("\n"));
+      errors.forEach(error => toast.error(error));
       return;
     }
     
     localStorage.setItem("user", JSON.stringify(data));
-    alert(`Welcome, ${data.username}!`);
+    toast.success(`Welcome, ${data.username}!`);
     document.getElementById("signup_modal").close();
     e.target.reset();
   };
@@ -180,10 +181,10 @@ function Header() {
       loginData.email === savedUser.email &&
       loginData.password === savedUser.password
     ) {
-      alert(`Welcome back, ${savedUser.username}!`);
+      toast.success(`Welcome back, ${savedUser.username}!`);
       document.getElementById("login_modal").close();
     } else {
-      alert("Invalid Email or Password! Please try again.");
+      toast.error("Invalid Email or Password! Please try again.");
     }
   };
   return (

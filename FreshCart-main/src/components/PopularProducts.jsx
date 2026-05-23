@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import toast from 'react-hot-toast';
 // import { AiFillStar } from "react-icons/ai";
 import { IoAdd } from "react-icons/io5";
 import { AiFillStar, AiOutlineHeart, AiFillHeart } from "react-icons/ai";
@@ -54,7 +55,7 @@ function PopularProducts() {
 
     localStorage.setItem('cart', JSON.stringify(cart));
     window.dispatchEvent(new Event('storage'));
-    alert('Product added to cart!');
+    toast.success('Product added to cart!');
   };
   if (loading)
     return <div className="text-center py-10">Loading Products...</div>;
