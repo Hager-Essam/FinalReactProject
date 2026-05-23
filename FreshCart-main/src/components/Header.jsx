@@ -119,9 +119,54 @@ function Header() {
     e.preventDefault();
     const fotmdata = new FormData(e.target);
     const data = Object.fromEntries(fotmdata.entries());
+    
+    // Validation
+    const errors = [];
+    
+    // Name validation
+    if (!data.username || data.username.trim().length < 2) {
+      errors.push("Name must be at least 2 characters long");
+    }
+    if (data.username && !/^[a-zA-Z\s]+$/.test(data.username)) {
+      errors.push("Name can only contain letters and spaces");
+    }
+    
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!data.email || !emailRegex.test(data.email)) {
+      errors.push("Please enter a valid email address");
+    }
+    
+    // Password validation
+    if (!data.password || data.password.length < 8) {
+      errors.push("Password must be at least 8 characters long");
+    }
+    if (data.password && !/(?=.*[a-z])/.test(data.password)) {
+      errors.push("Password must contain at least one lowercase letter");
+    }
+    if (data.password && !/(?=.*[A-Z])/.test(data.password)) {
+      errors.push("Password must contain at least one uppercase letter");
+    }
+    if (data.password && !/(?=.*\d)/.test(data.password)) {
+      errors.push("Password must contain at least one number");
+    }
+    
+    // Check if email already exists
+    const existingUser = JSON.parse(localStorage.getItem("user"));
+    if (existingUser && existingUser.email === data.email) {
+      errors.push("An account with this email already exists");
+    }
+    
+    // Display errors or proceed
+    if (errors.length > 0) {
+      alert("Please fix the following errors:\n\n" + errors.join("\n"));
+      return;
+    }
+    
     localStorage.setItem("user", JSON.stringify(data));
-    alert(`welcome, ${data.username}`);
+    alert(`Welcome, ${data.username}!`);
     document.getElementById("signup_modal").close();
+    e.target.reset();
   };
   const handleLogin = (e) => {
     e.preventDefault();
